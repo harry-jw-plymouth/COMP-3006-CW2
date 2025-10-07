@@ -21,28 +21,38 @@ function OnLoad(){
     document.getElementById("Rooms").setAttribute('value',1);
     document.getElementById("Children").setAttribute('value',0);
 
-    //ai code start
-    const today = new Date();
-    const yyyy = today.getFullYear();
-    const mm = String(today.getMonth() + 1).padStart(2, '0'); // Months are 0-based
-    const dd = String(today.getDate()).padStart(2, '0');
+    const CurrentDate = new Date();
+    var Year = CurrentDate.getFullYear();
+    var Month = String(CurrentDate.getMonth() + 1).padStart(2, '0'); 
+    var Day = String(CurrentDate.getDate()).padStart(2, '0');
+    if(Day.length==1){
+        Day='0'+Day;
+    }
+    if(Month.length==1){
+        Month='0'+Day;
+    }
 
-    const formattedDate = `${yyyy}-${mm}-${dd}`; // Format for input[type="date"]
-    document.getElementById('StartDate').value = formattedDate;
+    const FormattedCurrentDate = Year+"-"+Month+"-"+Day; 
+    document.getElementById('StartDate').value = FormattedCurrentDate;
     
-    const Tommorow=new Date();
-    Tommorow.setDate(today.getDate()+1);
+    const TommorowDate=new Date();
+    TommorowDate.setDate(CurrentDate.getDate()+1);
 
 
-    const yyyy2 = Tommorow.getFullYear();
-    const mm2 = String(Tommorow.getMonth() + 1).padStart(2, '0'); // Months are 0-based
-    const dd2 = String(Tommorow.getDate()).padStart(2, '0');
+    var TYear = TommorowDate.getFullYear();
+    var TMonth = String(TommorowDate.getMonth() + 1);
+    var TDay = String(TommorowDate.getDate());
+    if(TDay.length==1){
+        TDay='0'+TDay;
+    }
+    if(TMonth.length==1){
+        TMonth='0'+TDay;
+    }
 
-    const formattedDate2 = `${yyyy2}-${mm2}-${dd2}`;
-    document.getElementById('EndDate').value = formattedDate2;
 
-    
-    //ai code end
+    console.log(FormattedCurrentDate);
+    console.log(TYear+"-"+TMonth+"-"+TDay);
+    document.getElementById('EndDate').value = TYear+"-"+TMonth+"-"+TDay;
 
 
 }
